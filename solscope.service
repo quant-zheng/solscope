@@ -9,6 +9,7 @@ ExecStart=/usr/bin/python3 /opt/solscope/app.py 8088
 Restart=on-failure
 RestartSec=3
 User=root
+EnvironmentFile=-/opt/solscope/.env
 Environment=SOLSCOPE_PORT=8088
 MemoryMax=300M
 NoNewPrivileges=true

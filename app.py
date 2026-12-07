@@ -240,7 +240,12 @@ class Handler(BaseHTTPRequestHandler):
         path = parsed.path
 
         if path == "/api/health":
-            self._json(200, {"ok": True, "service": "solscope", "version": "0.3"})
+            self._json(200, {
+                "ok": True,
+                "service": "solscope",
+                "version": "0.4",
+                "coingecko": "pro" if sources.CG_KEY else "demo",
+            })
             return
 
         if path == "/api/scan":

@@ -65,7 +65,12 @@ python3 app.py 8088
 # open http://127.0.0.1:8088
 ```
 
-Optional environment variable: `SOLSCOPE_PORT` (default `8088`).
+Optional environment variables:
+
+| Variable | Purpose |
+|---|---|
+| `SOLSCOPE_PORT` | HTTP port (default `8088`) |
+| `COINGECKO_PRO_KEY` | CoinGecko Analyst key. When set, the app calls `pro-api.coingecko.com` with the `x-cg-pro-api-key` header; otherwise it falls back to the free demo endpoint. Read server-side only and never exposed to the browser. |
 
 ## API
 

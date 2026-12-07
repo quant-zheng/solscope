@@ -3,6 +3,7 @@
 All outbound calls are throttled per host and cached one level up.
 """
 import json
+import os
 import threading
 import time
 import urllib.error
@@ -13,7 +14,11 @@ RPC_ENDPOINTS = [
     "https://solana-rpc.publicnode.com",
     "https://api.mainnet-beta.solana.com",
 ]
-CG_BASE = "https://api.coingecko.com/api/v3"
+CG_PRO = "https://pro-api.coingecko.com/api/v3"
+CG_DEMO = "https://api.coingecko.com/api/v3"
+CG_KEY = os.environ.get("COINGECKO_PRO_KEY", "").strip()
+CG_BASE = CG_PRO if CG_KEY else CG_DEMO
+CG_HEADERS = {"x-cg-pro-api-key": CG_KEY} if CG_KEY else {}
 GT_BASE = "https://api.geckoterminal.com/api/v2"
 
 _UA = {
@@ -26,8 +31,10 @@ class SourceError(Exception):
     pass
 
 
-def _request(url, payload=None, timeout=18):
+def _request(url, payload=None, timeout=18, extra_headers=None):
     headers = dict(_UA)
+    if extra_headers:
+        headers.update(extra_headers)
     data = None
     if payload is not None:
         data = json.dumps(payload).encode()
@@ -58,7 +65,7 @@ class _Throttle:
             self.last = time.time()
 
 
-_cg = _Throttle(2.2)
+_cg = _Throttle(0.8)
 _gt = _Throttle(2.0)
 
 
@@ -79,7 +86,7 @@ def _cg_get(path, params=None):
 
     def call():
         _cg.wait()
-        return _request(url)
+        return _request(url, extra_headers=CG_HEADERS)
 
     return _with_retry(call)
 
