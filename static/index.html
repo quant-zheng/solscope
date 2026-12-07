@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SolScope — Solana token due diligence</title>
+  <meta name="description" content="Paste any Solana token mint and get a risk score built from on-chain authority checks, holder concentration and live market data." />
+  <link rel="stylesheet" href="static/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="mark">S</div>
+        <div>
+          <h1>SolScope</h1>
+          <span>Solana token due diligence</span>
+        </div>
+      </div>
+      <div class="badge-live">live on-chain data</div>
+    </header>
+
+    <section class="hero">
+      <h2>Does this token deserve your SOL?</h2>
+      <p>
+        Paste a Solana mint address. SolScope checks mint and freeze authorities directly on-chain,
+        measures holder concentration, pulls live market data, and turns all of it into one
+        explainable risk score — in seconds.
+      </p>
+
+      <form class="scanbox" id="scanform">
+        <input
+          id="mint"
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Token mint address, e.g. EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        />
+        <button type="submit" id="go">Scan</button>
+      </form>
+
+      <div class="samples">
+        <span>try:</span>
+        <button class="chip" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+        <button class="chip" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+        <button class="chip" data-mint="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">WIF</button>
+      </div>
+
+      <div id="status"></div>
+    </section>
+
+    <section class="results" id="results">
+      <div class="grid">
+        <div class="card scorecard">
+          <div class="ring" id="ring">
+            <div>
+              <div class="val" id="score">--</div>
+              <div class="sub">risk score</div>
+            </div>
+          </div>
+          <div class="level" id="level">LOADING</div>
+          <p class="verdict" id="verdict"></p>
+        </div>
+
+        <div class="card">
+          <div class="tokenhead">
+            <img id="logo" alt="" />
+            <div>
+              <div class="name" id="name">Unknown token</div>
+              <div class="sym" id="sym"></div>
+            </div>
+            <div class="addr" id="addr"></div>
+          </div>
+
+          <div class="stats" id="stats"></div>
+
+          <h3>Signals</h3>
+          <div class="factors" id="factors"></div>
+
+          <div class="meta-row" id="meta"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 18px">
+        <h3>Holder distribution</h3>
+        <div id="dist"></div>
+      </div>
+    </section>
+
+    <footer>
+      SolScope is a heuristic screening tool, not financial advice. Holder concentration is measured on
+      token accounts, so pool and exchange accounts count as holders. Always do your own research.
+      <br />
+      Built for the Superteam × CoinGecko Long Tail Hackathon on Solana.
+    </footer>
+  </div>
+
+  <script src="static/app.js"></script>
+</body>
+</html>

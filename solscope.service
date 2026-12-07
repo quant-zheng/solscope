@@ -1,0 +1,17 @@
+[Unit]
+Description=SolScope - Solana token due diligence API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/solscope
+ExecStart=/usr/bin/python3 /opt/solscope/app.py 8088
+Restart=on-failure
+RestartSec=3
+User=root
+Environment=SOLSCOPE_PORT=8088
+MemoryMax=300M
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
