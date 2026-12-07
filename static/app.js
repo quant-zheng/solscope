@@ -203,3 +203,47 @@ document.querySelectorAll(".chip").forEach((chip) => {
     scan(chip.dataset.mint);
   });
 });
+
+async function loadTower() {
+  const statsEl = $("tower-stats");
+  const tower = $("tower");
+  try {
+    const r = await fetch("api/watchtower?limit=12", { cache: "no-store" });
+    const d = await r.json();
+    const s = d.stats || {};
+    const last = (s.last_scan || "").replace("T", " ").replace("Z", "");
+    statsEl.textContent = `${s.total || 0} screened${last ? " · " + last : ""}`;
+
+    const alerts = d.alerts || [];
+    if (!alerts.length) {
+      tower.innerHTML =
+        '<p style="color:#8a97ad;font-size:13px">Watchtower is warming up — the first cycle runs shortly after boot.</p>';
+      return;
+    }
+
+    tower.innerHTML = alerts
+      .map((a) => {
+        const color = LEVEL_COLOR[a.level] || "#8a97ad";
+        const f = (a.factors || [])[0];
+        const liq = a.liquidity_usd != null ? money(a.liquidity_usd) : "—";
+        const top10 = a.top10_pct != null ? (a.top10_pct * 100).toFixed(1) + "%" : "—";
+        return `<div class="factor" style="border-left-color:${color}">
+          <div>
+            <div class="t">
+              <span style="color:${color};font-weight:750;margin-right:8px">${Number(a.score).toFixed(0)}</span>
+              ${a.symbol || "?"}
+              <span style="color:${color};font-size:11px;letter-spacing:1px;margin-left:8px">${a.level}</span>
+            </div>
+            <div class="d">${f ? f.label : "no major flags"} · liquidity ${liq} · top10 ${top10}</div>
+          </div>
+          <div class="pts" style="color:#5d6a80">${a.mint ? a.mint.slice(0, 4) + "…" + a.mint.slice(-4) : ""}</div>
+        </div>`;
+      })
+      .join("");
+  } catch (err) {
+    statsEl.textContent = "offline";
+  }
+}
+
+loadTower();
+setInterval(loadTower, 60000);

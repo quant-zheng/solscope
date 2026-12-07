@@ -47,6 +47,27 @@ and scores the same facts as low-severity centralisation.
 retries on HTTP 429 and serves its last good snapshot rather than downgrading a healthy
 token to "risky" because a request failed.
 
+## Watchtower
+
+Screening only helps if you know which token to check. Watchtower removes that step.
+
+A background thread pulls the newest Solana pools from GeckoTerminal, scores every
+mint it has not seen before with the same engine, and stores the verdict. The
+dashboard shows the feed, so a launch that fails to reach SAFE is visible before
+anyone thinks to ask about it.
+
+First cycle, six brand-new launches:
+
+| Token | Score | Exit liquidity | Verdict |
+|---|---|---|---|
+| ROTH | 70 | $20,613 | CAUTION |
+| DOGBATON | 55 | $1,564 | RISKY |
+| KOLO | 55 | $1,084 | RISKY |
+| PRUPLE | 47 | $1,012 | RISKY |
+
+None reached SAFE. That is the product: the default assumption for a fresh launch
+should not be "fine until proven otherwise".
+
 ## Score bands
 
 | Score | Level | Meaning |
@@ -121,10 +142,9 @@ Reverse-proxied under `/solscope/` by nginx.
 
 ## Roadmap
 
-- **Watchtower** — screen every new Solana pool continuously and publish a risk feed,
-  so you don't need to know which token to check.
 - Wallet-level exposure: "what is my portfolio's aggregate rug risk?"
-- Historical score snapshots to show a token degrading over time.
+- Historical score snapshots, to show a token degrading over time.
+- Telegram/X alerts when a Watchtower score drops below a threshold.
 
 ## License
 

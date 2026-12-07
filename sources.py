@@ -150,6 +150,11 @@ def gt_pools(mint):
     return d.get("data") or []
 
 
+def gt_new_pools(page=1):
+    d = _gt_get(f"/networks/solana/new_pools?page={page}")
+    return d.get("data") or []
+
+
 def pool_liquidity(pools):
     """Deepest single pool in USD. Summing pools double-counts shared liquidity,
     and the honest question is 'how much can I exit through one pool'."""

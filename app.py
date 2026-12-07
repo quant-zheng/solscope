@@ -10,6 +10,7 @@ from urllib.parse import parse_qs, urlparse
 
 import risk
 import sources
+import watchtower
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(BASE, "static")
@@ -243,8 +244,21 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, {
                 "ok": True,
                 "service": "solscope",
-                "version": "0.4",
+                "version": "0.5",
                 "coingecko": "pro" if sources.CG_KEY else "demo",
+            })
+            return
+
+        if path == "/api/watchtower":
+            qs = parse_qs(parsed.query)
+            try:
+                limit = int((qs.get("limit") or ["20"])[0])
+            except ValueError:
+                limit = 20
+            level = (qs.get("level") or [None])[0]
+            self._json(200, {
+                "alerts": watchtower.feed(limit, level),
+                "stats": watchtower.stats(),
             })
             return
 
@@ -282,6 +296,8 @@ def main():
     port = PORT
     if len(sys.argv) > 1:
         port = int(sys.argv[1])
+    watchtower.init()
+    watchtower.start()
     httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     print(f"SolScope listening on 127.0.0.1:{port}", flush=True)
     httpd.serve_forever()
