@@ -116,6 +116,11 @@ function render(d) {
     ["Price", m.price_usd != null ? "$" + Number(m.price_usd).toLocaleString(undefined, { maximumFractionDigits: 8 }) : "—", ""],
     ["Market cap", money(m.market_cap_usd), ""],
     ["On-chain liquidity", money(m.liquidity_usd), ""],
+    [
+      "Exit $2.5K costs",
+      met.slippage_2500 != null ? "−" + (met.slippage_2500 * 100).toFixed(1) + "%" : "—",
+      met.slippage_2500 == null ? "" : met.slippage_2500 > 0.05 ? "neg" : met.slippage_2500 > 0.02 ? "" : "pos",
+    ],
     ["24h volume", money(m.volume_24h_usd), ""],
     [
       "24h change",

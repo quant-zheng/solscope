@@ -27,6 +27,7 @@ Four independent signals, combined into one score:
 | Mint / freeze authority | Solana JSON-RPC (`getAccountInfo`) | A live mint authority can dilute you to zero; a freeze authority can stop you selling |
 | Holder concentration | GeckoTerminal `/tokens/{mint}/info` | Top-10 share tells you how easily one seller can crater the price |
 | Exit depth | GeckoTerminal `/tokens/{mint}/pools` | USD reserve of the **deepest single pool** — answers "can I actually get out" |
+| **Exit slippage** | Derived from pool reserves | What a **$500 and $2,500 sell actually costs** in price impact, not just how much sits in the pool |
 | Market context | CoinGecko `/coins/solana/contract/{mint}` | Price, market cap, 24h volume, drawdown |
 
 ## Design principles
@@ -67,6 +68,21 @@ First cycle, six brand-new launches:
 
 None reached SAFE. That is the product: the default assumption for a fresh launch
 should not be "fine until proven otherwise".
+
+## Exit slippage, not just liquidity
+
+A pool holding $1,300 is not "a bit thin" — it means selling $500 moves the price 43%,
+and selling $2,500 moves it 79%. SolScope shows the number that matters:
+
+| Token | Deepest pool | Sell $500 | Sell $2,500 |
+|---|---|---|---|
+| USDC | $9.9B | ~0% | ~0% |
+| BONK | $186K | 0.53% | 2.6% |
+| A fresh launch | $1,348 | **42.6%** | **78.8%** |
+
+The estimate assumes a 50/50 constant-product pool and half the USD reserve on the
+quote side: `impact = sell / (reserve/2 + sell)`. It is an estimate, not a quote —
+real routers split orders across pools and add fees.
 
 ## Score bands
 
@@ -124,8 +140,8 @@ Example response (abridged):
 | Token | Score | Result |
 |---|---|---|
 | USDC | 93 | SAFE — issuer recognised, deep liquidity, verified |
-| BONK | 96 | SAFE — authorities revoked, top 10 hold 40.8% |
-| Fresh pump.fun pools | 55 | RISKY — as little as $888 of exit liquidity |
+| BONK | 82 | SAFE — authorities revoked, top 10 hold 40.8%, $2,500 exit costs 2.6% |
+| Fresh pump.fun pools | 35–55 | RISKY — as little as $888 of exit liquidity, $2,500 exit would slip 79% |
 
 The last row is the point. Before the data-confidence fix, those same fresh tokens
 scored 90/100 `SAFE`. Finding and fixing that false-safe path was the most important

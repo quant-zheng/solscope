@@ -26,6 +26,18 @@ def _f(x, default=None):
         return default
 
 
+def _slippage(sell_usd, reserve_usd):
+    """Constant-product estimate of price impact for selling `sell_usd` into a pool.
+
+    A 50/50 pool holds roughly half its USD reserve on the quote side, so the
+    impact is sell / (quote_side + sell). This is an estimate, not a quote.
+    """
+    if not reserve_usd or reserve_usd <= 0:
+        return None
+    quote_side = reserve_usd / 2.0
+    return sell_usd / (quote_side + sell_usd)
+
+
 def _level(score):
     for threshold, name, blurb in LEVELS:
         if score >= threshold:
@@ -163,6 +175,24 @@ def evaluate(mint, meta, market, gt, gtinfo, liquidity=None):
         good("liquidity_ok", "Deep on-chain liquidity",
              f"Pools hold ${reserve:,.0f} in reserves.")
 
+    # --- What an actual exit costs ---
+    slip500 = _slippage(500, reserve)
+    slip2500 = _slippage(2500, reserve)
+    if slip2500 is not None:
+        if slip2500 >= 0.15:
+            add("exit_slip", "A $2,500 exit is destroyed by slippage", "critical", 20,
+                f"Selling $2,500 into the deepest pool would move the price about {slip2500:.0%}. "
+                "That exit is not available at anything near the quoted price.")
+        elif slip2500 >= 0.05:
+            add("exit_slip", "A $2,500 exit costs real money", "high", 12,
+                f"Selling $2,500 into the deepest pool would move the price about {slip2500:.0%}.")
+        elif slip2500 >= 0.02:
+            add("exit_slip", "A $2,500 exit slips", "medium", 6,
+                f"Selling $2,500 into the deepest pool would move the price about {slip2500:.0%}.")
+        else:
+            good("exit_slip_ok", "A $2,500 exit barely moves the price",
+                 f"Selling $2,500 into the deepest pool would move the price about {slip2500:.2%}.")
+
     # --- Social footprint ---
     if gtinfo:
         socials = [
@@ -217,12 +247,14 @@ def evaluate(mint, meta, market, gt, gtinfo, liquidity=None):
 
     level, blurb = _level(score)
     return _pack(mint, score, factors, level, blurb, supply_raw, decimals,
-                 top10_pct, holder_count, reserve, price, mcap, volume, change)
+                 top10_pct, holder_count, reserve, price, mcap, volume, change,
+                 slip500, slip2500)
 
 
 def _pack(mint, score, factors, level, blurb, supply_raw=0, decimals=None,
           top10_pct=None, holder_count=None, liquidity=None,
-          price=None, mcap=None, volume=None, change=None):
+          price=None, mcap=None, volume=None, change=None,
+          slip500=None, slip2500=None):
     if level is None:
         level, blurb = _level(score)
     return {
@@ -237,6 +269,8 @@ def _pack(mint, score, factors, level, blurb, supply_raw=0, decimals=None,
             "top10_pct": top10_pct,
             "holder_count": holder_count,
             "liquidity_usd": liquidity,
+            "slippage_500": slip500,
+            "slippage_2500": slip2500,
             "price_usd": price,
             "market_cap_usd": mcap,
             "volume_24h_usd": volume,

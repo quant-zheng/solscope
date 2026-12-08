@@ -2,6 +2,8 @@ __pycache__/
 *.py[cod]
 *.log
 *.db
+*.mp4
+*.webm
 .env
 token.txt
 private_base58.txt
