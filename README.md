@@ -3,6 +3,10 @@
 
 ---
 
+![screenshot](assets/screenshot.png)
+
+---
+
 # SolScope
 
 **Explainable Solana token due diligence.** Paste a mint address, get a 0–100 risk
