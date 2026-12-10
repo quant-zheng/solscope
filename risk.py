@@ -210,7 +210,7 @@ def evaluate(mint, meta, market, gt, gtinfo, liquidity=None):
                  "The token is verified by GeckoTerminal.")
         gt_score = gtinfo.get("gt_score")
         if gt_score is not None:
-            note("gt_score", f"GeckoTerminal trust score: {gt_score}",
+            note("gt_score", f"GeckoTerminal trust score: {float(gt_score):.2f}",
                  "Independent trust score published by GeckoTerminal.")
 
     # --- Market signals ---
