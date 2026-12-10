@@ -165,6 +165,12 @@ sudo systemctl enable --now solscope
 
 Reverse-proxied under `/solscope/` by nginx.
 
+## Sharing a result
+
+Every scan is addressable: `/app/?mint=<address>` opens the app with that token already
+scanned, and the **Copy link** button puts that URL on the clipboard. Useful for sending a
+scored token to someone without asking them to paste anything.
+
 ## Roadmap
 
 - Wallet-level exposure: "what is my portfolio's aggregate rug risk?"
