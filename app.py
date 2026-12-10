@@ -262,6 +262,20 @@ class Handler(BaseHTTPRequestHandler):
             })
             return
 
+        if path == "/api/alerts":
+            qs = parse_qs(parsed.query)
+
+            def _int(name, default):
+                try:
+                    return int((qs.get(name) or [default])[0])
+                except (TypeError, ValueError):
+                    return default
+
+            level = (qs.get("level") or [None])[0]
+            query = (qs.get("q") or [None])[0]
+            self._json(200, watchtower.page(_int("offset", 0), _int("limit", 50), level, query))
+            return
+
         if path == "/api/scan":
             qs = parse_qs(parsed.query)
             mint = (qs.get("mint") or [""])[0].strip()
@@ -278,6 +292,10 @@ class Handler(BaseHTTPRequestHandler):
 
         if path in ("/", "/index.html"):
             self._file(os.path.join(STATIC, "index.html"))
+            return
+
+        if path in ("/all", "/all.html"):
+            self._file(os.path.join(STATIC, "all.html"))
             return
 
         if path.startswith("/static/"):
