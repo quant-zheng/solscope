@@ -37,6 +37,7 @@
           placeholder="Token mint address, e.g. EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
         />
         <button type="submit" id="go">Scan</button>
+        <button type="button" id="copy-link" title="Copy a link to this result">Copy link</button>
       </form>
 
       <div class="samples">
@@ -108,5 +109,18 @@
   </div>
 
   <script src="static/app.js"></script>
+<script>
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.id === "copy-link") {
+      const v = document.getElementById("mint")?.value?.trim();
+      if (!v) return;
+      const url = location.origin + location.pathname + "?mint=" + encodeURIComponent(v);
+      navigator.clipboard?.writeText(url);
+      history.replaceState(null, "", "?mint=" + encodeURIComponent(v));
+      e.target.textContent = "Copied";
+      setTimeout(() => { e.target.textContent = "Copy link"; }, 1500);
+    }
+  });
+</script>
 </body>
 </html>
