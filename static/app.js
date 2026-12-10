@@ -217,7 +217,8 @@ async function loadTower() {
     const d = await r.json();
     const s = d.stats || {};
     const last = (s.last_scan || "").replace("T", " ").replace("Z", "");
-    statsEl.textContent = `${s.total || 0} screened${last ? " · " + last : ""}`;
+    statsEl.innerHTML = `${s.total || 0} screened${last ? " · " + last : ""}` +
+      ` · <a href="all" style="color:#3ddc97">see every scan →</a>`;
 
     const alerts = d.alerts || [];
     if (!alerts.length) {
@@ -252,3 +253,15 @@ async function loadTower() {
 
 loadTower();
 setInterval(loadTower, 60000);
+
+
+// DEEP_LINK: /app/?mint=<address> opens straight to a scored token.
+(function () {
+  const q = new URLSearchParams(location.search).get("mint");
+  if (!q || !input) return;
+  input.value = q.trim();
+  setTimeout(function () {
+    if (form && form.requestSubmit) form.requestSubmit();
+    else if (form) form.dispatchEvent(new Event("submit", { cancelable: true }));
+  }, 250);
+})();
