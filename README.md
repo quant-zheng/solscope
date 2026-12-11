@@ -1,8 +1,3 @@
-> **作品集项目** · 作者：郑汪洋（闲鱼「代码杂货铺」）
-> 承接 Python 脚本定制 / 数据采集 / Excel 报表 · [看作品集](https://github.com/quant-zheng)
-
----
-
 ![screenshot](assets/screenshot.png)
 
 ---
@@ -12,7 +7,7 @@
 **Explainable Solana token due diligence.** Paste a mint address, get a 0–100 risk
 score with a written reason for every point deducted.
 
-Live demo: **http://47-85-60-231.sslip.io/solscope/**
+Live demo: **https://getsolscope.top/app/**
 
 Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail)
 by CoinGecko API × Superteam.
