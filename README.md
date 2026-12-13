@@ -34,6 +34,32 @@ Four independent signals, combined into one score:
 | **Exit slippage** | Derived from pool reserves | What a **$500 and $2,500 sell actually costs** in price impact, not just how much sits in the pool |
 | Market context | CoinGecko `/coins/solana/contract/{mint}` | Price, market cap, 24h volume, drawdown |
 
+
+## What 5,089 launches actually look like
+
+Watchtower ran for a week (2026-12-07 to 2026-12-13) and scored every brand-new Solana
+pool it saw. 5,089 launches, and **not one reached SAFE**:
+
+| Band | Tokens | Share |
+|---|---|---|
+| SAFE (80-100) | 0 | 0.0% |
+| CAUTION (60-79) | 107 | 2.1% |
+| RISKY (35-59) | 3,415 | 67.1% |
+| DANGER (0-34) | 1,567 | 30.8% |
+
+The surprising part is *why*. Mint authority still live: 2 tokens (0.0%). Freeze
+authority still live: 3 tokens (0.1%). Launchpads revoke both by default now, so
+"authorities revoked" has stopped being a safety signal — it's table stakes.
+
+What still separates a tradeable token from a trap is the exit. 19.4% of these launches
+had under $1,000 in their deepest single pool. On a $1,000 pool, selling $500 moves the
+price about 50%. The chart looks fine right up until you try to leave.
+
+Full write-up: https://getsolscope.top/demo/story.html
+
+Reproduce it: the `watchtower.py` thread stores every verdict in `watchtower.db`; the
+page above is a query over that table.
+
 ## Design principles
 
 **Every score is explainable.** No black-box number. Each factor states what was found,
