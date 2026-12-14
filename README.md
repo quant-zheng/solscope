@@ -55,6 +55,14 @@ What still separates a tradeable token from a trap is the exit. 19.4% of these l
 had under $1,000 in their deepest single pool. On a $1,000 pool, selling $500 moves the
 price about 50%. The chart looks fine right up until you try to leave.
 
+**The zero-SAFE result is structural, not a broken score.** Reaching 80 needs both deep
+liquidity and a CoinGecko listing, and a pool minutes old has neither. The best entries
+of the week sat at exactly 70, and their two heaviest deductions were `Very thin
+liquidity` (−18) and `Not indexed by CoinGecko` (−10). That is the honest ceiling of a
+brand-new launch — which is precisely the window Watchtower is looking at. The score is
+not saying "everything is a scam"; it is saying "nothing this young has earned a SAFE
+label yet", and it shows the arithmetic for every point.
+
 Full write-up: https://getsolscope.top/demo/story.html
 
 Reproduce it: the `watchtower.py` thread stores every verdict in `watchtower.db`; the
